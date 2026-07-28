@@ -4,7 +4,12 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
-    "lefthook": "^2.1.10"
+    "@biomejs/biome": "^2.5.6",
+    "@naverpay/biome-config": "^0.0.1",
+    "@naverpay/eslint-config": "^2.4.3",
+    "eslint": "^10.8.0",
+    "lefthook": "^2.1.10",
+    "typescript": "^7.0.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
