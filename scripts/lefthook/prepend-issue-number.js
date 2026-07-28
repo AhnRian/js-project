@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-const fs = require('fs')
 const {execSync} = require('child_process')
+const fs = require('fs')
 
 const commitMsgFile = process.argv[2]
 if (!commitMsgFile) process.exit(0)
