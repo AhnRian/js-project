@@ -19,14 +19,14 @@
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.6/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.5.6/schema.json",
   "extends": ["@naverpay/biome-config"]
 }
 ```
 
 현재 제외할 폴더가 없어 `files.includes` 예외 없이 기본값 사용.
 
-### eslint.config.js
+### eslint.config.mjs
 
 ```js
 import naverpay from '@naverpay/eslint-config'

@@ -42,16 +42,15 @@
 #       runner: go run
 
 pre-commit:
-  parallel: true
   jobs:
-    - name: biome
-      glob: "*.{js,ts,json}"
-      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+    - name: eslint
+      glob: "*.{js,mjs,cjs,ts}"
+      run: pnpm exec eslint --fix {staged_files}
       stage_fixed: true
 
-    - name: eslint
-      glob: "*.{js,ts}"
-      run: pnpm exec eslint --fix {staged_files}
+    - name: biome
+      glob: "*.{js,mjs,cjs,ts,json}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
       stage_fixed: true
 
 commit-msg:

@@ -4,8 +4,8 @@
         "prepare": "lefthook install",
         "format": "biome check .",
         "format:fix": "biome check --write .",
-        "lint": "eslint '**/*.{js,ts}'",
-        "lint:fix": "eslint '**/*.{js,ts}' --fix"
+        "lint": "eslint '**/*.{js,mjs,cjs,ts}'",
+        "lint:fix": "eslint '**/*.{js,mjs,cjs,ts}' --fix"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.5.6",
