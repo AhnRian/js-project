@@ -141,3 +141,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# superpowers docs
+docs/superpowers/plans/2026-07-28-biome-eslint-config.md
+docs/superpowers/specs/2026-07-28-biome-eslint-config-design.md
