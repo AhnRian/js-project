@@ -1,9 +1,10 @@
 import {QueryClient} from './QueryClient.js'
+
 // 1. 인스턴스 생성
 const client = new QueryClient()
 
 // 2. 첫 번째 호출 — 캐시 미스, queryFn 실행
-const result1 = client({
+const result1 = client.fetchQuery({
     queryKey: ['todos', 1],
     queryFn: () => {
         console.log('🔥 fetch 실행됨')
@@ -14,7 +15,7 @@ const result1 = client({
 console.log(result1.data) // { id: 1, title: '숙제하기' }
 
 // 3. 두 번째 호출 — 캐시 히트, queryFn 실행 안 됨
-const result2 = client({
+const result2 = client.fetchQuery({
     queryKey: ['todos', 1],
     queryFn: () => {
         console.log('🔥 fetch 실행됨') // ← 출력 안 됨
@@ -24,7 +25,7 @@ const result2 = client({
 console.log(result2.data) // { id: 1, title: '숙제하기' } (캐시에서)
 
 // 4. 다른 key — 캐시 미스, queryFn 실행
-const result3 = client({
+const result3 = client.fetchQuery({
     queryKey: ['todos', 2],
     queryFn: () => {
         console.log('🔥 fetch 실행됨')
