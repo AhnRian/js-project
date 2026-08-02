@@ -41,3 +41,14 @@ console.log(result3.data) // { id: 2, title: '운동하기' }
 // { id: 1, title: '숙제하기' }   ← result2 (히트, fetch 없음)
 // 🔥 fetch 실행됨     ← result3 (다른 key, 미스)
 // { id: 2, title: '운동하기' }
+
+setTimeout(() => {
+    const result4 = client.fetchQuery({
+        queryKey: ['todos', 1],
+        queryFn: () => {
+            console.log('🔥 fetch 실행됨') // 만료
+            return {id: 1, title: '숙제하기(갱신됨)'}
+        },
+    })
+    console.log(result4.data) // { id: 1, title: '숙제하기(갱신됨)' }
+}, 3500)

@@ -2,17 +2,27 @@ export class QueryClient {
     cache = new Map()
     fetchQuery({queryKey, queryFn}) {
         const key = JSON.stringify(queryKey)
-        if (this.cache.has(key)) {
+        const cached = this.cache.get(key)
+        const isExpired = cached && Date.now() - cached.dataUpdateAt > 3000
+        if (cached && !isExpired) {
             // 캐시 히트
             return {
-                data: this.cache.get(key),
+                data: cached.data,
             }
         } else {
+            // 만료
+            if (isExpired) {
+                this.cache.delete(key)
+            }
             // 캐시 미스
-            const value = queryFn()
-            this.cache.set(key, value)
+            const result = queryFn()
+            const state = {
+                data: result,
+                dataUpdateAt: Date.now(),
+            }
+            this.cache.set(key, state)
             return {
-                data: value,
+                data: result,
             }
         }
     }
