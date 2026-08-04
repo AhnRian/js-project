@@ -17,9 +17,13 @@ interface CacheEntry<TData> {
 
 export default class QueryClient {
     // 기본값 3s
-    staleTime = 3000
+    staleTime: number
 
     cache = new Map<string, CacheEntry<unknown>>()
+
+    constructor({staleTime = 3000}: {staleTime?: number} = {}) {
+        this.staleTime = staleTime
+    }
 
     // 데이터 fetch
     fetchQuery<TData>({queryKey, queryFn, staleTime}: QueryOptions<TData>): QueryResult<TData> {
