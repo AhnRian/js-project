@@ -14,14 +14,18 @@ interface CacheEntry<TData> {
     dataUpdateAt: number
 }
 
-const STALE_TIME = 3000
-
 export default class QueryClient {
+    staleTime: number
+
     cache = new Map<string, CacheEntry<unknown>>()
+
+    constructor(staleTime = 3000) {
+        this.staleTime = staleTime
+    }
     fetchQuery<TData>({queryKey, queryFn}: QueryOptions<TData>): QueryResult<TData> {
         const key = JSON.stringify(queryKey)
         const cached = this.cache.get(key) as CacheEntry<TData> | undefined
-        const isExpired = cached ? Date.now() - cached.dataUpdateAt > STALE_TIME : false
+        const isExpired = cached ? Date.now() - cached.dataUpdateAt > this.staleTime : false
         if (cached && !isExpired) {
             // 캐시 히트
             return {
