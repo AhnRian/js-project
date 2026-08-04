@@ -9,7 +9,7 @@ export default [
         rules: {'@typescript-eslint/no-require-imports': 'off'},
     },
     {
-        files: ['**/example.js'],
+        files: ['**/example.{js,ts}'],
         rules: {'no-console': 'off'},
     },
 ]
