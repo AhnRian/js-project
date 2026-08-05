@@ -8,4 +8,8 @@ export default [
         files: ['scripts/**/*.js'],
         rules: {'@typescript-eslint/no-require-imports': 'off'},
     },
+    {
+        files: ['**/example.{js,ts}'],
+        rules: {'no-console': 'off'},
+    },
 ]
