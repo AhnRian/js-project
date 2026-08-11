@@ -5,7 +5,9 @@
         "format": "biome check .",
         "format:fix": "biome check --write .",
         "lint": "eslint '**/*.{js,mjs,cjs,ts}'",
-        "lint:fix": "eslint '**/*.{js,mjs,cjs,ts}' --fix"
+        "lint:fix": "eslint '**/*.{js,mjs,cjs,ts}' --fix",
+        "test": "vitest run",
+        "test:watch": "vitest"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.5.6",
@@ -13,7 +15,8 @@
         "@naverpay/eslint-config": "^2.4.3",
         "eslint": "^9.39.5",
         "lefthook": "^2.1.10",
-        "typescript": "^5.9.3"
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.10"
     },
     "pnpm": {
         "onlyBuiltDependencies": [
